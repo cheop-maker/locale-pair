@@ -1,9 +1,0 @@
-{
-  "home": {
-    "title": "Welcome back, {name}!",
-    "inbox": "You have {count} messages",
-    "settings": "Settings",
-    "signOut": "Sign out"
-  },
-  "save": "Save changes"
-}
