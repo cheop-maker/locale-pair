@@ -1,6 +1,6 @@
 ![LocalePair — Check JSON translations for missing keys and broken placeholders](assets/cover.en.svg)
 
-**English** · [繁體中文](README.zh-Hant.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+**[Try the live demo](https://cheop-maker.github.io/locale-pair/?lang=en)** · [繁體中文](README.zh-Hant.md) · [Test results](https://github.com/cheop-maker/locale-pair/actions/workflows/checks.yml) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 When a translator changes `{count}` to `{total}`, both files can still be valid JSON. **LocalePair** finds the mismatch, shows the line on each side and helps you check the fix before merging.
 
@@ -8,11 +8,11 @@ Use the browser tool for a side-by-side review or run the same checks in CI. Bot
 
 ## Try it in a minute
 
-1. Download the repository ZIP, extract it, and open [`docs/index.html`](docs/index.html) in a modern browser.
+1. [Open the live example](https://cheop-maker.github.io/locale-pair/?lang=en). To work offline, [download the ZIP](https://github.com/cheop-maker/locale-pair/archive/refs/heads/main.zip), extract it and open `docs/index.html` in a browser.
 2. The included English and Traditional Chinese files produce **four issues**. Expand `home.inbox` and choose **Go to translation** to select the value on line 4.
 3. Choose **Examples → Corrected translation**. The result changes to **0 issues**. Use **Check this app’s UI** to compare the project's own [English](locales/en.json) and [Traditional Chinese](locales/zh-Hant.json) strings.
 
-![LocalePair showing the two JSON editors, a placeholder mismatch, an empty translation, a missing key and an extra key](assets/preview.en.png)
+[![LocalePair showing the two JSON editors, a placeholder mismatch, an empty translation, a missing key and an extra key](assets/preview.en.png)](https://cheop-maker.github.io/locale-pair/?lang=en)
 
 Drop a JSON file into each editor or paste text, then press **Ctrl / ⌘ + Enter**. Edits live in memory and a refresh discards them. Export a JSON or Markdown report to share findings. Reports include paths, positions, types and affected placeholder names, so check those before sharing. They omit full translation values.
 

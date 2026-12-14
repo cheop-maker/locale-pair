@@ -1,6 +1,6 @@
 ![LocalePair · 比對 JSON 翻譯檔，找出缺漏的鍵與變數](assets/cover.zh-Hant.svg)
 
-[English](README.md) · **繁體中文** · [參與貢獻](CONTRIBUTING.md) · [MIT 授權](LICENSE)
+**[線上試用](https://cheop-maker.github.io/locale-pair/?lang=zh-Hant)** · [English](README.md) · [測試結果](https://github.com/cheop-maker/locale-pair/actions/workflows/checks.yml) · [參與貢獻](CONTRIBUTING.md) · [MIT 授權](LICENSE)
 
 譯者把 `{count}` 改成 `{total}` 時，兩份 JSON 都可能通過語法檢查，使用者卻看不到正確的訊息數量。**LocalePair** 會指出變數差異與兩份檔案的行號，方便你在合併前修正。
 
@@ -8,11 +8,11 @@
 
 ## 一分鐘試用
 
-1. 下載程式碼庫的 ZIP 並解壓縮，用瀏覽器開啟 [`docs/index.html`](docs/index.html)。
+1. [打開線上範例](https://cheop-maker.github.io/locale-pair/?lang=zh-Hant)。離線使用時，請[下載 ZIP](https://github.com/cheop-maker/locale-pair/archive/refs/heads/main.zip)，解壓縮後開啟 `docs/index.html`。
 2. 內建英語與繁中範例會顯示 **4 個問題**。展開 `home.inbox`，按「定位譯文」，編輯器會選取第 4 行的內容。
 3. 在「載入範例」選「修正後的範例」，結果會變成 **0 個問題**。選「比對本站中英文介面」，可以直接檢查本專案使用的[英文](locales/en.json)與[繁體中文](locales/zh-Hant.json)文字。
 
-![LocalePair 並排顯示原文、譯文，以及變數不符、空白譯文、缺少鍵和多餘鍵四種問題](assets/preview.zh-Hant.png)
+[![LocalePair 並排顯示原文、譯文，以及變數不符、空白譯文、缺少鍵和多餘鍵四種問題](assets/preview.zh-Hant.png)](https://cheop-maker.github.io/locale-pair/?lang=zh-Hant)
 
 使用自己的檔案時，請把 JSON 分別拖進原文與譯文編輯器，或直接貼上內容，再按 **Ctrl / ⌘ + Enter**。檔案在本機記憶體內處理，重新整理就會清除編輯內容。匯出的 JSON 或 Markdown 報告省略完整譯文，仍含路徑、位置、類型及相關變數名稱。分享前請先確認這些資訊可以公開。
 

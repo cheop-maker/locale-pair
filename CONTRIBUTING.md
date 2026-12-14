@@ -29,6 +29,10 @@ node bin/locale-pair.js locales/en.json locales/zh-Hant.json
 node scripts/standalone.js
 ```
 
+## Publish a web update
+
+Send changes to `main`. After the checks pass, maintainers can publish the contents of that commit’s `docs/` directory at the root of `gh-pages`, including `.nojekyll`. Verify the [English](https://cheop-maker.github.io/locale-pair/?lang=en) and [Traditional Chinese](https://cheop-maker.github.io/locale-pair/?lang=zh-Hant) examples after deployment. The initial sample should show four issues and the corrected sample should pass.
+
 ## 繁體中文
 
 歡迎用中文或英文回報問題、提出修正。請用可重現的虛構資料，避免公開原始客戶文案、內部鍵名或機密檔名。
@@ -36,3 +40,4 @@ node scripts/standalone.js
 - 回報問題時，請附兩份最小 JSON 範例、預期結果、實際結果及瀏覽器或 Node.js 版本。
 - 修正錯誤時，先加入能重現問題的測試。修改 `locales/` 或 `examples/` 後，請執行 `node scripts/data.js`，一併提交更新的 `docs/data.js`。
 - 執行上面的三個命令。若改動網頁，請確認中文和英文、窄螢幕、鍵盤操作、檔案匯入與報告匯出都能使用，並附上實際測試結果。
+- 請向 `main` 分支提交變更。檢查通過後，維護者可將該次提交的 `docs/` 內容（含 `.nojekyll`）發布至 `gh-pages` 根目錄。部署完成後，確認兩種語言的預設範例都顯示 4 個問題，修正範例則通過檢查。
