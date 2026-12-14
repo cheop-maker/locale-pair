@@ -1,0 +1,9 @@
+{
+  "home": {
+    "title": "歡迎回來，{name}！",
+    "inbox": "你有 {total} 則訊息",
+    "settings": "",
+    "profile": "個人資料"
+  },
+  "save": "儲存變更"
+}

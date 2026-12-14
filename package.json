@@ -1,0 +1,14 @@
+{
+  "name": "locale-pair",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare two JSON translation files locally in a browser or CI.",
+  "license": "MIT",
+  "bin": { "locale-pair": "bin/locale-pair.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node bin/locale-pair.js",
+    "test": "node --test",
+    "build": "node scripts/standalone.js"
+  }
+}

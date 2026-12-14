@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Compare local JSON translation files for missing keys, mismatched placeholders, empty strings and type changes. 支援繁體中文與英文。">
+  <meta name="referrer" content="no-referrer">
+  <title>LocalePair · 翻譯檔比對</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="ui.js"></script>
+  <script defer src="data.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="report.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand"><img width="34" height="34" src="mark.svg" alt="">LocalePair</div>
+      <nav>
+        <button class="quiet" id="help"><i data-icon="book"></i><span data-label="guide">使用說明</span></button>
+        <span class="divider"></span>
+        <button class="quiet" id="language"><i data-icon="globe"></i><span lang="en" id="other-language">English</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>請開啟 JavaScript 以在本機比對檔案。 Enable JavaScript to compare files locally.</noscript>
+    <section class="intro">
+      <div>
+        <h1 data-label="title">翻譯檔比對</h1>
+        <p data-label="intro">貼上或拖入兩份 JSON，找出缺漏、空白譯文與變數差異。</p>
+      </div>
+      <img src="pair.svg" width="310" height="119" alt="">
+    </section>
+    <section id="editors" class="editors" aria-label="JSON">
+      <div id="source" class="editor"></div>
+      <button id="swap" class="btn swap"><i data-icon="swap"></i></button>
+      <div id="target" class="editor"></div>
+    </section>
+    <div class="toolbar">
+      <div class="group">
+        <div class="popover">
+          <button class="btn" id="example" aria-controls="examples" aria-expanded="false">
+            <i data-icon="flask"></i><span data-label="samples">載入範例</span><i data-icon="down"></i>
+          </button>
+          <div id="examples" class="menu" hidden>
+            <button id="load-errors"><i data-icon="alert"></i><span data-label="errorsExample"></span></button>
+            <button id="load-fixed"><i data-icon="check"></i><span data-label="fixedExample"></span></button>
+            <button id="load-app"><i data-icon="globe"></i><span data-label="appExample"></span></button>
+          </div>
+        </div>
+        <button class="quiet" id="clear"><i data-icon="trash"></i><span data-label="clear">清空</span></button>
+      </div>
+      <div class="group run">
+        <span class="privacy"><i data-icon="shield"></i><span data-label="local">檔案只在本機處理</span></span>
+        <button class="btn primary" id="compare"><i data-icon="compare"></i><span data-label="compare">開始比對</span><kbd id="shortcut">Ctrl ↵</kbd></button>
+      </div>
+    </div>
+    <section id="report" aria-labelledby="report-title">
+      <div class="report-head">
+        <div class="group">
+          <h2 id="report-title" data-label="report">比對結果</h2>
+          <span id="summary" aria-live="polite"></span>
+        </div>
+        <div class="popover">
+          <button id="export" class="btn" aria-controls="formats" aria-expanded="false" disabled>
+            <i data-icon="download"></i><span data-label="export">匯出報告</span><i data-icon="down"></i>
+          </button>
+          <div id="formats" class="menu end" hidden>
+            <button id="json"><i data-icon="file"></i><span data-label="json"></span></button>
+            <button id="markdown"><i data-icon="file"></i><span data-label="markdown"></span></button>
+            <button id="copy"><i data-icon="copy"></i><span data-label="copy"></span></button>
+          </div>
+        </div>
+      </div>
+      <div class="results">
+        <div class="filters" hidden>
+          <div id="categories" class="group" role="group"></div>
+          <label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off"></label>
+        </div>
+        <div id="rows"></div>
+        <div id="pagination" hidden>
+          <span id="range"></span>
+          <button id="previous" class="btn"><i data-icon="left"></i></button>
+          <button id="next" class="btn"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span>LocalePair <span class="sep">·</span> MIT</span>
+      <button id="cli" class="quiet"><i data-icon="terminal"></i><span data-label="terminal"></span></button>
+    </footer>
+  </main>
+
+  <template id="editor">
+    <div class="editor-head">
+      <div class="filename">
+        <span class="tag-letter" aria-hidden="true"></span>
+        <label class="role"></label>
+        <span class="name" dir="auto"></span>
+      </div>
+      <button class="btn choose"><i data-icon="upload"></i><span data-label="open"></span></button>
+      <input type="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="code">
+      <div class="gutter" aria-hidden="true"><pre></pre></div>
+      <div class="content">
+        <pre class="paint" aria-hidden="true"></pre>
+        <textarea spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" dir="ltr"></textarea>
+      </div>
+    </div>
+    <div class="editor-foot">
+      <span class="counter"></span>
+      <button class="format quiet"><i data-icon="format"></i><span data-label="format"></span></button>
+    </div>
+    <button class="diagnostic" hidden></button>
+    <div class="drop" data-label="drop" hidden></div>
+  </template>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-title">
+      <h2 id="guide-title" data-label="guide"></h2>
+      <button id="close-guide" class="quiet"><i data-icon="close"></i></button>
+    </div>
+    <div id="instructions"></div>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-info"></p>
+    <form method="dialog">
+      <button class="btn" value="cancel" autofocus data-label="cancel"></button>
+      <button class="btn primary" value="confirm" id="confirm-action"></button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

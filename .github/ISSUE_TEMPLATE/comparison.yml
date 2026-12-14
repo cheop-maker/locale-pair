@@ -1,0 +1,26 @@
+name: Comparison problem / 比對問題
+description: Report a reproducible check or interface problem / 回報可以重現的比對或介面問題
+body:
+  - type: markdown
+    attributes:
+      value: Please use made-up data and remove private names and keys. 請使用虛構內容並移除私人資訊。
+  - type: textarea
+    id: source
+    attributes:
+      label: Source JSON / 原文 JSON
+      render: json
+  - type: textarea
+    id: target
+    attributes:
+      label: Translation JSON / 譯文 JSON
+      render: json
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps, expected result and actual result / 操作步驟、預期及實際結果
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Browser and language or Node.js version / 瀏覽器與語言或 Node.js 版本
